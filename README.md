@@ -14,6 +14,7 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 | 6 | 2D nonlinear convection | `step06_2d_nonlinear_convection.ipynb` | Done |
 7 | 2D diffusion | `step07_2d_diffusion.ipynb` | Done |
 8 | 2D Burgers' equation | `step08_2d_burgers.ipynb` | Done |
+| 9 | Laplace's equation | `step09_laplace.ipynb` | Done |
 
 ## Step 1: 1D linear convection
 
@@ -70,6 +71,13 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 - More viscosity gave a lower peak and a wider front (ν = 0.1: peak 1.358, width 0.495).
 - The stability limit combines both effects: Δt ≤ 1/(4/Δx + 4ν/Δx²). Safety 0.5 to 1.1 was stable, and 1.3 and 1.6 blew up.
 - Compared with an nx = 321 solution, the difference fell 0.0798 → 0.0412 → 0.0159 for nx = 41, 81, 161, while time steps rose 48 → 112 → 288.
+
+## Step 9: Laplace's equation
+
+- Steady conduction in a 2 × 1 plate (left edge T = 0, right edge T = y, top and bottom insulated), solved by sweeping until the relative change fell below a tolerance and compared with an exact series solution.
+- The L1 error stopped improving at about 3.8e-03. At tol = 1e-4 it was 4.49e-02, about 12 times larger, so a small change between sweeps does not mean a small error.
+- Doubling nx cut the L1 error from 4.36e-02 to 2.83e-03 (nx = 11 to 81), but iterations grew from 582 to 26812, about 3.5 times per doubling.
+- The largest error sits at the corner (2, 0) and equals dy, because the two boundary conditions conflict there, so I used the L1 error.
 
 ## Source
 
