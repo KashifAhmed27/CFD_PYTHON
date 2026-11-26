@@ -12,6 +12,7 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 | 4 | 1D Burgers' equation | `step04_burgers.ipynb` | Done |
 | 5 | 2D linear convection | `step05_2d_linear_convection.ipynb` | Done |
 | 6 | 2D nonlinear convection | `step06_2d_nonlinear_convection.ipynb` | Done |
+7 | 2D diffusion | `step07_2d_diffusion.ipynb` | Done |
 
 ## Step 1: 1D linear convection
 
@@ -55,6 +56,12 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 - The stability limit is σ = Δt/Δx ≤ 0.25 (centre weight 1 − 4σ). σ = 0.1 to 0.25 was stable, and σ = 0.3 and 0.4 blew up.
 - Finer grids recovered the peak toward 2 (1.790, 1.931, 1.992, 2.000 for nx = 41 to 321).
 - The total of u − 1 is not conserved for these equations, so it is not a valid error check here.
+## Step 7: 2D diffusion
+
+- A hot square patch on a plate with the edges held at T = 1 spread in place (peak 2.0 → 1.61, still centred at (0.75, 0.75)), with no movement, unlike Steps 5 and 6.
+- The stability limit is σ = νΔt/Δx² ≤ 0.25 (centre weight 1 − 4σ), half the 1D limit from Step 3. σ = 0.3 and 0.4 blew up.
+- σ = 0.26 looked fine at T = 0.5 but blew up at T = 3, while σ = 0.25 stayed stable, so a short run can hide an instability.
+- Against an exact solution, doubling nx cut the error by about 4 (8.56e-04 → 1.24e-05 from nx = 11 to 81), but each doubling costs about 16 times more work in 2D.
 
 ## Source
 
