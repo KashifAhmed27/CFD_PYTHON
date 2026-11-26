@@ -11,7 +11,7 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 | 3 | 1D diffusion | `step03_diffusion.ipynb` | Done |
 | 4 | 1D Burgers' equation | `step04_burgers.ipynb` | Done |
 | 5 | 2D linear convection | `step05_2d_linear_convection.ipynb` | Done |
-| 6–12 | 2D nonlinear convection through channel flow | | In progress |
+| 6 | 2D nonlinear convection | `step06_2d_nonlinear_convection.ipynb` | Done |
 
 ## Step 1: 1D linear convection
 
@@ -47,6 +47,14 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 - The stability limit is σ = cΔt/Δx ≤ 0.5, not 1: the weight on the centre cell is 1 − 2σ, which turns negative above 0.5. σ = 0.55 gave max 3.49 / min −1.31, and σ = 0.6 gave 83.7 / −81.7.
 - Smaller σ gave a larger error (L1 0.1467 at σ = 0.1 vs 0.1076 at σ = 0.5), the same effect as in Step 1.
 - With σ = 0.2, doubling nx (41, 81, 161) cut the L1 error only from 0.1991 to 0.1387 to 0.0979, because the patch has sharp edges. Each doubling costs about 8 times more work in 2D.
+## Step 6: 2D nonlinear convection
+
+- A patch of fast fluid (u = v = 2) in slower fluid (u = v = 1), with each velocity carried by the flow itself. The peak reached (1.46, 1.46) by t = 0.4, further than in Step 5.
+- The front is steep and the back is gradual, the same shock-and-fan shape as in Step 2.
+- Symmetry check: u and v must be identical here, and the largest difference was 0.0.
+- The stability limit is σ = Δt/Δx ≤ 0.25 (centre weight 1 − 4σ). σ = 0.1 to 0.25 was stable, and σ = 0.3 and 0.4 blew up.
+- Finer grids recovered the peak toward 2 (1.790, 1.931, 1.992, 2.000 for nx = 41 to 321).
+- The total of u − 1 is not conserved for these equations, so it is not a valid error check here.
 
 ## Source
 
