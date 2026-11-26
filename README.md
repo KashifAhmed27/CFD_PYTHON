@@ -10,7 +10,8 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 | 2 | 1D nonlinear convection | `step02_nonlinear_convection.ipynb` | Done |
 | 3 | 1D diffusion | `step03_diffusion.ipynb` | Done |
 | 4 | 1D Burgers' equation | `step04_burgers.ipynb` | Done |
-| 5–12 | 2D convection through channel flow | | In progress |
+| 5 | 2D linear convection | `step05_2d_linear_convection.ipynb` | Done |
+| 6–12 | 2D nonlinear convection through channel flow | | In progress |
 
 ## Step 1: 1D linear convection
 
@@ -39,6 +40,13 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 - The tutorial's non-conservative scheme placed the sharp front too far left (4.461 vs exact 4.712 at nx = 101) and lost area (24.056 vs 25.133).
 - A conservative version fixed both: area conserved exactly, and L1 error fell 0.297 → 0.147 → 0.074 as nx doubled (101, 201, 401).
 - Same lesson as Step 2: use a conservative form when sharp fronts are present, especially when they are thinner than a grid cell.
+## Step 5: 2D linear convection
+
+- A hot square patch carried diagonally across a plate: its centre moved from (0.75, 0.75) to about (1.15, 1.15) at t = 0.4, and the total heat stayed exactly 0.2756.
+- The upwind scheme smears the sharp edges (numerical diffusion), as in Step 1.
+- The stability limit is σ = cΔt/Δx ≤ 0.5, not 1: the weight on the centre cell is 1 − 2σ, which turns negative above 0.5. σ = 0.55 gave max 3.49 / min −1.31, and σ = 0.6 gave 83.7 / −81.7.
+- Smaller σ gave a larger error (L1 0.1467 at σ = 0.1 vs 0.1076 at σ = 0.5), the same effect as in Step 1.
+- With σ = 0.2, doubling nx (41, 81, 161) cut the L1 error only from 0.1991 to 0.1387 to 0.0979, because the patch has sharp edges. Each doubling costs about 8 times more work in 2D.
 
 ## Source
 
