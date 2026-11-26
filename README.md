@@ -13,6 +13,7 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 | 5 | 2D linear convection | `step05_2d_linear_convection.ipynb` | Done |
 | 6 | 2D nonlinear convection | `step06_2d_nonlinear_convection.ipynb` | Done |
 7 | 2D diffusion | `step07_2d_diffusion.ipynb` | Done |
+8 | 2D Burgers' equation | `step08_2d_burgers.ipynb` | Done |
 
 ## Step 1: 1D linear convection
 
@@ -62,6 +63,13 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 - The stability limit is σ = νΔt/Δx² ≤ 0.25 (centre weight 1 − 4σ), half the 1D limit from Step 3. σ = 0.3 and 0.4 blew up.
 - σ = 0.26 looked fine at T = 0.5 but blew up at T = 3, while σ = 0.25 stayed stable, so a short run can hide an instability.
 - Against an exact solution, doubling nx cut the error by about 4 (8.56e-04 → 1.24e-05 from nx = 11 to 81), but each doubling costs about 16 times more work in 2D.
+
+## Step 8: 2D Burgers' equation
+
+- Convection steepened the front and viscosity widened it. With ν = 0.01 the peak was 1.801 and the front width 0.212, against 1.931 and 0.035 for ν = 0 (the Step 6 case, reproduced exactly).
+- More viscosity gave a lower peak and a wider front (ν = 0.1: peak 1.358, width 0.495).
+- The stability limit combines both effects: Δt ≤ 1/(4/Δx + 4ν/Δx²). Safety 0.5 to 1.1 was stable, and 1.3 and 1.6 blew up.
+- Compared with an nx = 321 solution, the difference fell 0.0798 → 0.0412 → 0.0159 for nx = 41, 81, 161, while time steps rose 48 → 112 → 288.
 
 ## Source
 
