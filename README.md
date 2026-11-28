@@ -15,6 +15,7 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 7 | 2D diffusion | `step07_2d_diffusion.ipynb` | Done |
 8 | 2D Burgers' equation | `step08_2d_burgers.ipynb` | Done |
 | 9 | Laplace's equation | `step09_laplace.ipynb` | Done |
+| 10 | Poisson's equation | `step10_poisson.ipynb` | Done |
 
 ## Step 1: 1D linear convection
 
@@ -78,7 +79,12 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 - The L1 error stopped improving at about 3.8e-03. At tol = 1e-4 it was 4.49e-02, about 12 times larger, so a small change between sweeps does not mean a small error.
 - Doubling nx cut the L1 error from 4.36e-02 to 2.83e-03 (nx = 11 to 81), but iterations grew from 582 to 26812, about 3.5 times per doubling.
 - The largest error sits at the corner (2, 0) and equals dy, because the two boundary conditions conflict there, so I used the L1 error.
+## Step 10: Poisson's equation
 
+- Steady conduction in a 2 × 1 plate with a heat source (b = −100) and a sink (b = +100), edges at T = 0: a hot spot near (1.5, 0.75) and a cold spot near (0.5, 0.25).
+- A fixed 100 sweeps gave a peak of 0.0451, but the converged value is 0.0551, so convergence should be checked, not assumed.
+- A direct sparse solve matched converged Jacobi to 1.5e-06. Against an exact solution, doubling nx cut the error by about 4 (2.701e-02 → 4.370e-04), while Jacobi sweeps grew about 3.8 times per doubling (201 → 11087).
+- A fixed b = 100 on one node is a different physical source on each grid (peak 0.3433 → 0.0024). With a fixed physical source the peak grows by about 0.009 per doubling, the logarithmic singularity of a 2D point source.
 ## Source
 
 Course material: https://github.com/barbagroup/CFDPython
