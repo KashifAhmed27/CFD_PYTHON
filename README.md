@@ -16,6 +16,7 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 8 | 2D Burgers' equation | `step08_2d_burgers.ipynb` | Done |
 | 9 | Laplace's equation | `step09_laplace.ipynb` | Done |
 | 10 | Poisson's equation | `step10_poisson.ipynb` | Done |
+| 11 | Cavity flow (Navier-Stokes) | `step11_cavity.ipynb` | Done |
 
 ## Step 1: 1D linear convection
 
@@ -85,6 +86,13 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 - A fixed 100 sweeps gave a peak of 0.0451, but the converged value is 0.0551, so convergence should be checked, not assumed.
 - A direct sparse solve matched converged Jacobi to 1.5e-06. Against an exact solution, doubling nx cut the error by about 4 (2.701e-02 → 4.370e-04), while Jacobi sweeps grew about 3.8 times per doubling (201 → 11087).
 - A fixed b = 100 on one node is a different physical source on each grid (peak 0.3433 → 0.0024). With a fixed physical source the peak grows by about 0.009 per doubling, the logarithmic singularity of a 2D point source.
+## Step 11: Cavity flow (Navier-Stokes)
+
+- A lid-driven cavity: the lid drags fluid to the right and a vortex forms near the lid. The solver combines the 2D Burgers equations (Step 8) with a pressure Poisson equation (Step 10) solved at every time step.
+- At Re = 100 the centreline velocity differs from the Ghia et al. benchmark by an RMS of 0.0257, 0.0197 and 0.0186 for nx = 21, 41 and 81, so refining the grid barely helps.
+- Setting the lid pressure to zero gradient instead of p = 0 cut the RMS from 0.0197 to 0.0070 at nx = 41, so the pressure boundary condition matters a great deal.
+
+
 ## Source
 
 Course material: https://github.com/barbagroup/CFDPython
