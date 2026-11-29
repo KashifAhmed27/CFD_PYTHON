@@ -17,6 +17,7 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 | 9 | Laplace's equation | `step09_laplace.ipynb` | Done |
 | 10 | Poisson's equation | `step10_poisson.ipynb` | Done |
 | 11 | Cavity flow (Navier-Stokes) | `step11_cavity.ipynb` | Done |
+| 12 | Channel flow | `step12_channel.ipynb` | Done |
 
 ## Step 1: 1D linear convection
 
@@ -91,7 +92,16 @@ Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 
 - A lid-driven cavity: the lid drags fluid to the right and a vortex forms near the lid. The solver combines the 2D Burgers equations (Step 8) with a pressure Poisson equation (Step 10) solved at every time step.
 - At Re = 100 the centreline velocity differs from the Ghia et al. benchmark by an RMS of 0.0257, 0.0197 and 0.0186 for nx = 21, 41 and 81, so refining the grid barely helps.
 - Setting the lid pressure to zero gradient instead of p = 0 cut the RMS from 0.0197 to 0.0070 at nx = 41, so the pressure boundary condition matters a great deal.
+## Step 12: Channel flow
 
+- Flow between two plates pushed by a body force with periodic ends, compared with the exact profile u = F/(2ν)·y(2 − y) (peak 5.0 for F = 1, ν = 0.1).
+- The tutorial's stopping tolerance of 1e-3 gave a peak of 3.4949 (about 30% low, error 1.51). With tol = 1e-8 the peak was 5.0000 (error 2.11e-05).
+- The error fell about 10 times for each factor of 10 in the tolerance, because the flow approaches steady state like e^(−0.247t).
+- v stayed exactly 0 and the flow stayed uniform in x, so only viscous diffusion balancing the force remained. The peak scales as F/ν.
+
+## Source
+
+Course material: https://github.com/barbagroup/CFDPython
 
 ## Source
 
