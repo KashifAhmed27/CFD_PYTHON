@@ -1,7 +1,6 @@
 # cfd-learning
 
-Learning Python CFD from scratch by working through Lorena Barba's *CFD Python: 12 Steps to Navier-Stokes* (CC BY 4.0). I run my own experiments and write my own conclusions for each step. I use AI assistance (Claude) for explanations and code review, and I check every result myself.
-
+Python CFD from scratch: Barba's 12 Steps to Navier-Stokes, with validation and convergence studies.
 ## Progress
 
 | Step | Topic | Notebook | Status |
